@@ -1,11 +1,22 @@
+"use client";
+import { useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase";
 
-export default async function ShowcasePage() {
-  const { data: projects, error } = await supabase
+export default  function ShowcasePage() {
+  const [projects, setProjects] = useState<any[]>([]);
+const [error, setError] = useState<{ message: string } | null>(null);
+
+useEffect(() => {
+  supabase
     .from("ideas")
     .select("*")
     .eq("finished", true)
-    .order("created_at", { ascending: false });
+    .order("created_at", { ascending: false })
+    .then(({ data, error }) => {
+      setProjects(data ?? []);
+      setError(error);
+    });
+}, []);
 
   return (
     <main className="min-h-screen bg-white text-gray-900">
