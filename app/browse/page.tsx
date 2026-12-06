@@ -1,13 +1,24 @@
+"use client";
+import { useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase";
 import JoinButton from "../../components/JoinButton";
 import AdminDelete from "../../components/AdminDelete";
 
 
-export default async function BrowsePage() {
-  const { data: ideas, error } = await supabase
+export default  function BrowsePage() {
+ const [ideas, setIdeas] = useState<any[]>([]);
+const [error, setError] = useState<{ message: string } | null>(null);
+
+useEffect(() => {
+  supabase
     .from("ideas")
     .select("*")
-    .order("created_at", { ascending: false });
+    .order("created_at", { ascending: false })
+    .then(({ data, error }) => {
+      setIdeas(data ?? []);
+      setError(error);
+    });
+}, []);
 
   return (
     <main className="min-h-screen bg-white text-gray-900">
