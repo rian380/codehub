@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, use } from "react";
+import { useEffect, useState } from "react";
+import { useParams } from "next/navigation";
 import { supabase } from "../../../lib/supabase";
 import PublishButton from "../../../components/PublishButton";
 
@@ -16,8 +17,9 @@ type Task = {
   done: boolean;
 };
 
-export default function ProjectPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = use(params);
+export default function ProjectPage() {
+  const params = useParams();
+const id = params.id as string;
   const [title, setTitle] = useState("");
   const [messages, setMessages] = useState<Message[]>([]);
   const [text, setText] = useState("");
