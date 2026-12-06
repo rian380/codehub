@@ -18,8 +18,8 @@ type Task = {
 };
 
 export default function ProjectPage() {
-  const params = useParams();
-const id = params.id as string;
+ const params = useParams<{ id: string }>();
+const id = params?.id ?? "";
   const [title, setTitle] = useState("");
   const [messages, setMessages] = useState<Message[]>([]);
   const [text, setText] = useState("");
